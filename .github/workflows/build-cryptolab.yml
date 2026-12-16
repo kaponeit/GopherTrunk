@@ -14,6 +14,15 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: '1.25' # Или более новая версия, совместимая с проектом
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.25'
+
+      # --- НОВЫЙ ШАГ: Сборка SPA для Cryptolab ---
+      - name: Build Cryptolab SPA
+        run: make cryptolab-web-build
+        # Для этой команды на раннере GitHub Actions уже есть Node.js и npm
 
       - name: Build with cryptolab tag
         run: go build -tags cryptolab -o gophertrunk.exe ./cmd/gophertrunk
